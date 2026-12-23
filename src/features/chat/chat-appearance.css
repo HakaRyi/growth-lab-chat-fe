@@ -1,0 +1,119 @@
+/* Shared chat room wallpaper & contrast-adaptive bubble presentation */
+
+.chat-room-has-wallpaper .chat-stream-backdrop {
+  background-color: transparent;
+  background-image: none;
+}
+
+.chat-bubble-themed-out.chat-bubble-has-wallpaper {
+  background: var(--chat-bubble-out-bg);
+  color: var(--chat-bubble-out-text);
+  border: 1px solid var(--chat-bubble-out-border);
+}
+
+.chat-bubble-themed-in.chat-bubble-has-wallpaper {
+  background: var(--chat-bubble-in-bg);
+  color: var(--chat-bubble-in-text);
+  border: 1px solid var(--chat-bubble-in-border);
+}
+
+/* Surface finishes */
+.chat-bubble-style-glass {
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+}
+
+.chat-bubble-style-glass.chat-bubble-themed-out.chat-bubble-has-wallpaper {
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.chat-bubble-style-glass.chat-bubble-themed-in.chat-bubble-has-wallpaper {
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.chat-bubble-style-outline.chat-bubble-themed-out.chat-bubble-has-wallpaper {
+  background: color-mix(in srgb, var(--chat-bubble-in-bg) 82%, transparent);
+  color: var(--chat-bubble-in-text);
+  border: 2px solid var(--chat-bubble-out-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.chat-bubble-style-outline.chat-bubble-themed-in.chat-bubble-has-wallpaper {
+  background: color-mix(in srgb, var(--chat-bubble-in-bg) 72%, transparent);
+  border: 1.5px solid var(--chat-bubble-in-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.chat-bubble-style-outline.chat-bubble-themed-out:not(.chat-bubble-has-wallpaper) {
+  background: transparent;
+  color: var(--color-text-primary, inherit);
+  border: 2px solid var(--color-brand, currentColor);
+  box-shadow: none;
+}
+
+/* Date dividers & system pills over wallpaper */
+.chat-room-has-wallpaper .chat-appearance-pill {
+  background: var(--chat-pill-bg);
+  color: var(--chat-pill-text);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+/* Entrance animations */
+@keyframes chat-bubble-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes chat-bubble-bounce-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes chat-bubble-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.chat-bubble-motion-slide {
+  animation: chat-bubble-slide-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chat-bubble-motion-bounce {
+  animation: chat-bubble-bounce-in 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.chat-bubble-motion-fade {
+  animation: chat-bubble-fade-in 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-bubble-motion-slide,
+  .chat-bubble-motion-bounce,
+  .chat-bubble-motion-fade {
+    animation: none !important;
+  }
+}

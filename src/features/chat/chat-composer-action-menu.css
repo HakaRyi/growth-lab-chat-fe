@@ -1,0 +1,158 @@
+/* Lucian UX/UI Prompt #460 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#460 */
+.u460 {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.u460-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.u460-st {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 0;
+  height: 0;
+}
+
+.u460-sh {
+  position: absolute;
+  left: -120px;
+  top: -120px;
+  width: 240px;
+  height: 240px;
+  filter: drop-shadow(0 6px 12px var(--ux-shadow));
+  pointer-events: none;
+}
+
+.u460-goo {
+  position: absolute;
+  inset: 0;
+}
+
+.u460-bb {
+  position: absolute;
+  left: 120px;
+  top: 120px;
+  width: 38px;
+  height: 38px;
+  margin: -19px;
+  border-radius: 50%;
+  background: var(--ux-accent);
+  transform: translate(var(--u460-tx, 0px), var(--u460-ty, 0px))
+    scale(var(--u460-sc, 0.5));
+  transition: transform 0.5s cubic-bezier(0.55, -0.35, 0.4, 1);
+  transition-delay: calc((1 - var(--u460-i, 0)) * 35ms);
+}
+
+.u460-bb.is-fab {
+  width: 36px;
+  height: 36px;
+  margin: -18px;
+  transform: none;
+  transition: none;
+}
+
+.u460-bb.is-disabled {
+  opacity: 0.45;
+}
+
+.u460.is-open .u460-bb:not(.is-fab) {
+  --u460-sc: 1;
+  transition: transform 0.7s cubic-bezier(0.3, 1.45, 0.45, 1);
+  transition-delay: calc(var(--u460-i, 0) * 45ms);
+}
+
+.u460.is-open .u460-bb.is-hov:not(.is-disabled) {
+  --u460-sc: 1.12;
+  transition: transform 0.45s cubic-bezier(0.34, 1.6, 0.5, 1);
+}
+
+.u460-ic {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+
+.u460-a {
+  position: absolute;
+  left: -19px;
+  top: -19px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: none;
+  color: var(--ux-accent-ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(var(--u460-tx, 0px), var(--u460-ty, 0px)) scale(0.5);
+  transition:
+    transform 0.5s cubic-bezier(0.55, -0.35, 0.4, 1),
+    opacity 0.14s var(--ux-ease),
+    visibility 0s linear 0.5s;
+  transition-delay: calc((1 - var(--u460-i, 0)) * 35ms), 0s, 0s;
+}
+
+.u460.is-open .u460-a {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(var(--u460-tx, 0px), var(--u460-ty, 0px));
+  transition:
+    transform 0.7s cubic-bezier(0.3, 1.45, 0.45, 1),
+    opacity 0.25s var(--ux-ease),
+    visibility 0s;
+  transition-delay:
+    calc(var(--u460-i, 0) * 45ms), calc(var(--u460-i, 0) * 45ms + 0.16s), 0s;
+}
+
+.u460.is-open .u460-a:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.u460 .u460-a:focus-visible,
+.u460 .u460-fab:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.u460-fab {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: none;
+  color: var(--ux-accent-ink);
+}
+
+.u460-fab:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.u460-fab-icon {
+  transition: transform 0.55s cubic-bezier(0.34, 1.6, 0.5, 1);
+}
+
+.u460.is-open .u460-fab-icon {
+  transform: rotate(135deg);
+}

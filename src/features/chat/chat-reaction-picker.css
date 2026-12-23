@@ -1,0 +1,289 @@
+/* Lucian UX/UI Prompt #477 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#477 */
+.u477-pk {
+  width: 288px;
+  max-width: calc(100vw - 24px);
+  padding: 9px;
+  border-radius: 18px;
+  background: var(--ux-surface);
+  box-shadow:
+    0 0 0 1px var(--ux-line),
+    0 2px 4px -2px var(--ux-shadow),
+    0 24px 44px -26px var(--ux-shadow-strong);
+}
+
+.u477-sr {
+  position: relative;
+  display: block;
+}
+
+.u477-sr-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  color: var(--ux-ink-3);
+  pointer-events: none;
+}
+
+.u477-q {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px 0 31px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ux-surface-2);
+  box-shadow: inset 0 0 0 1px var(--ux-line);
+  font-size: 12.5px;
+  color: var(--ux-ink);
+  outline: none;
+  transition: box-shadow 0.2s;
+}
+
+.u477-q::placeholder {
+  color: var(--ux-ink-3);
+}
+
+.u477-q:focus {
+  box-shadow:
+    inset 0 0 0 1px var(--ux-accent),
+    0 0 0 3px var(--ux-accent-soft);
+}
+
+.u477-pk .u477-q:focus-visible {
+  outline: none;
+}
+
+.u477-rc {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  margin: 4px 0 2px;
+  padding: 0 0 0 6px;
+  border-bottom: 1px solid var(--ux-line);
+}
+
+.u477-rc-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  color: var(--ux-ink-3);
+}
+
+.u477-rl {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.u477-tabs {
+  position: relative;
+  display: flex;
+  height: 30px;
+  margin: 2px 0 3px;
+}
+
+.u477-tab {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ux-ink-3);
+  transition: color 0.25s;
+}
+
+.u477-tab:hover {
+  color: var(--ux-ink-2);
+}
+
+.u477-tab[aria-selected="true"] {
+  color: var(--ux-accent);
+}
+
+.u477-pk .u477-tab:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.u477-tab svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.45s cubic-bezier(0.34, 1.8, 0.5, 1);
+}
+
+.u477-tab[aria-selected="true"] svg {
+  transform: scale(1.12);
+}
+
+.u477-ind {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 20%;
+  border-radius: 8px;
+  background: var(--ux-accent-soft);
+  transform: translateX(calc(var(--u477-i, 0) * 100%));
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.35, 0.5, 1),
+    opacity 0.2s;
+}
+
+.u477-tabs.is-off .u477-ind {
+  opacity: 0;
+}
+
+.u477-g {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-auto-rows: 30px;
+  max-height: 120px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.u477-g.is-in button {
+  animation: u477-in 0.4s cubic-bezier(0.34, 1.5, 0.5, 1) both;
+  animation-delay: calc(var(--u477-d, 0) * 12ms);
+}
+
+@keyframes u477-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.8);
+  }
+}
+
+.u477-e {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font-size: 20px;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+.u477-e::before {
+  content: "";
+  position: absolute;
+  inset: 1px 2px;
+  border-radius: 9px;
+  background: var(--ux-surface-2);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.15s,
+    transform 0.3s cubic-bezier(0.34, 1.6, 0.5, 1);
+}
+
+.u477-e.is-selected::before {
+  background: var(--ux-accent-soft);
+  box-shadow: inset 0 0 0 1.5px var(--ux-accent);
+  opacity: 1;
+  transform: none;
+}
+
+.u477-e span {
+  position: relative;
+  display: block;
+  transition: transform 0.38s cubic-bezier(0.34, 1.9, 0.5, 1);
+}
+
+.u477-e:hover::before,
+.u477-e:focus-visible::before {
+  opacity: 1;
+  transform: none;
+}
+
+.u477-e:hover span,
+.u477-e:focus-visible span {
+  transform: scale(1.42) translateY(-1px);
+}
+
+.u477-e:active span {
+  transform: scale(1.15);
+  transition-duration: 0.1s;
+}
+
+.u477-pk .u477-e:focus-visible {
+  outline: none;
+}
+
+.u477-pk .u477-e:focus-visible::before {
+  box-shadow: inset 0 0 0 2px var(--focus-ring);
+}
+
+.u477-rl .u477-e {
+  width: 30px;
+  flex: none;
+}
+
+.u477-no {
+  grid-column: 1 / -1;
+  align-self: center;
+  margin: 0;
+  padding: 24px 8px;
+  font-size: 12px;
+  color: var(--ux-ink-3);
+  text-align: center;
+}
+
+.u477-badge {
+  animation: u477-pop 0.5s cubic-bezier(0.34, 1.9, 0.5, 1) both;
+}
+
+.u477-badge.is-bump {
+  animation: u477-bump 0.45s cubic-bezier(0.34, 1.9, 0.5, 1);
+}
+
+@keyframes u477-pop {
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes u477-bump {
+  40% {
+    transform: scale(1.22);
+  }
+}
+
+.u477-fly {
+  position: fixed;
+  z-index: 80;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1;
+  pointer-events: none;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+}
+
+.u477-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,185 @@
+.rt-toolbar-wrap {
+  position: relative;
+  padding: 8px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-default) 60%, transparent);
+  background: color-mix(in srgb, var(--bg-canvas) 45%, transparent);
+}
+
+.rt-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  box-shadow:
+    0 0 0 1px var(--border-default),
+    0 10px 24px -14px rgba(9, 30, 66, 0.24);
+}
+
+:root[data-theme="dark"] .rt-bar {
+  background: var(--bg-subtle);
+  box-shadow:
+    0 0 0 1px var(--border-default),
+    0 12px 28px -12px rgba(0, 0, 0, 0.65);
+}
+
+.rt-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 3px;
+  background: var(--border-default);
+  opacity: 0.75;
+}
+
+.rt-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--text-secondary);
+  transform: scale(var(--k, 1));
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    transform 0.45s cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+
+.rt-btn:hover:not(:disabled),
+.rt-btn.is-on:not(:disabled) {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .rt-btn:hover:not(:disabled),
+:root[data-theme="dark"] .rt-btn.is-on:not(:disabled) {
+  background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+}
+
+.rt-btn:active:not(:disabled) {
+  --k: 0.9;
+  transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.rt-btn[aria-pressed="true"] {
+  background: var(--brand-soft);
+  color: var(--brand-primary);
+}
+
+.rt-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.rt-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rt-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  transform: translate(var(--x, 0px), var(--y, 0px));
+  pointer-events: none;
+}
+
+.rt-tip.is-glide {
+  transition: transform 0.42s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+.rt-in {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 7px 0 10px;
+  border-radius: 9px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--tooltip);
+  color: var(--tooltip-foreground);
+  box-shadow:
+    0 8px 20px -8px rgba(9, 30, 66, 0.35),
+    0 0 0 1px color-mix(in srgb, var(--border-default) 45%, transparent);
+  transform-origin: var(--ax, 50%) 100%;
+  opacity: 0;
+  transform: translateY(6px) scale(0.6);
+  transition:
+    opacity 0.14s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.rt-tip.is-on .rt-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.rt-in kbd {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.rt-in kbd span {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.88;
+}
+
+.rt-ar {
+  position: absolute;
+  left: var(--ax, 50%);
+  bottom: -4px;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  background: inherit;
+  transition: left 0.42s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+.rt-mention {
+  color: var(--brand-primary);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--brand-soft) 75%, transparent);
+  border-radius: 5px;
+  padding: 0 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+:root[data-theme="dark"] .rt-mention {
+  color: var(--brand-strong);
+  background: color-mix(in srgb, var(--brand-soft) 85%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rt-toolbar-wrap,
+  .rt-btn,
+  .rt-tip,
+  .rt-in,
+  .rt-ar {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
