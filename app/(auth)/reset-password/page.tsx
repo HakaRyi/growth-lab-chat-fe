@@ -1,0 +1,2 @@
+import { AuthIcon, AuthMessage, AuthShell, ResetPasswordForm } from "@/src/features/auth/auth-ui";
+export default async function ResetPasswordPage({ searchParams }: { searchParams: Promise<{ token?: string }> }) { const token = (await searchParams).token ?? ""; return <AuthShell eyebrow="auth.reset.eyebrow" title="auth.reset.title" description="auth.reset.description"><AuthIcon />{token ? <ResetPasswordForm token={token} /> : <AuthMessage message="auth.error.missingToken" />}</AuthShell>; }

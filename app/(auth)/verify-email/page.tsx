@@ -1,0 +1,2 @@
+import { AuthIcon, AuthShell, VerifyState } from "@/src/features/auth/auth-ui";
+export default async function VerifyEmailPage({ searchParams }: { searchParams: Promise<{ token?: string; email?: string }> }) { const params = await searchParams; return <AuthShell eyebrow="auth.verify.eyebrow" title="auth.verify.title" description="auth.verify.description"><AuthIcon /><VerifyState token={params.token} email={params.email} /></AuthShell>; }
